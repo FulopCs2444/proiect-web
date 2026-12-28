@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comandă și Contact | Bunătăți Locale</title>
+  </head>
+  <body>
+    <header>
+      <p><strong>Bunătăți Locale</strong></p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="produse.html">Produse</a></li>
+          <li>
+            <a href="contact.html" aria-current="page">Comandă și Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Comandă și Contact</h1>
+
+      <section id="formular-comanda">
+        <h2>Plasare comandă rapidă</h2>
+        <form action="contact.html" method="get" id="form-comanda">
+          <p>
+            <label for="nume">Nume complet *</label><br />
+            <input type="text" id="nume" name="nume" required minlength="3" />
+          </p>
+
+          <p>
+            <label for="email">E-mail *</label><br />
+            <input type="email" id="email" name="email" required />
+          </p>
+
+          <p>
+            <label for="telefon">Telefon *</label><br />
+            <input
+              type="tel"
+              id="telefon"
+              name="telefon"
+              pattern="07[3-11]{8}"
+              placeholder="07xxxxxxxx"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="produs">Produs principal *</label><br />
+            <select id="produs" name="produs" required>
+              <option value="">-- Alegeți un produs --</option>
+              <option value="miere">Miere polifloră montană (35 lei)</option>
+              <option value="cascaval">
+                Cașcaval maturat de casă (28 lei)
+              </option>
+              <option value="paine">Pâine cu maia și cartofi (12 lei)</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="cantitate">Cantitate *</label><br />
+            <input
+              type="number"
+              id="cantitate"
+              name="cantitate"
+              min="1"
+              max="10"
+              value="1"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="data-livrare">Data preferată pentru livrare *</label
+            ><br />
+            <input type="date" id="data-livrare" name="data_livrare" required />
+          </p>
+
+          <p>
+            <label for="observatii">Adresă și observații</label><br />
+            <textarea id="observatii" name="observatii" rows="4"></textarea>
+          </p>
+
+          <p>
+            <label>
+              <input type="checkbox" name="acord" required />
+              Sunt de acord cu prelucrarea datelor personale *
+            </label>
+          </p>
+
+          <button type="submit">Trimite comanda</button>
+        </form>
+      </section>
+
+      <section id="livrare">
+        <h2>Tarife de livrare</h2>
+        <table>
+          <caption>
+            Costuri de livrare în funcție de zonă
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Zonă</th>
+              <th scope="col">Comandă minimă</th>
+              <th scope="col">Cost livrare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">În oraș</th>
+              <td>50 lei</td>
+              <td>10 lei</td>
+            </tr>
+            <tr>
+              <th scope="row">Județean</th>
+              <td>100 lei</td>
+              <td>20 lei</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="locatie">
+        <h2>Punct de preluare</h2>
+        <address>
+          Str. Calea Aradului nr. 15, Oradea<br />
+          Telefon: <a href="tel:+40700000000">0700 000 000</a><br />
+          E-mail:
+          <a href="mailto:comenzi@bunatatilocale.ro"
+            >comenzi@bunatatilocale.ro</a
+          >
+        </address>
+
+        <iframe
+          src="https://www.google.com/maps?q=Oradea&amp;output=embed"
+          width="600"
+          height="300"
+          loading="lazy"
+          title="Locația magazinului"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Bunătăți Locale · Produse proaspete din regiune</p>
+    </footer>
+  </body>
+</html>
