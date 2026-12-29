@@ -1,65 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ro">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Produse | Bunătăți Locale</title>
-  </head>
-  <body>
-    <header>
-      <p><strong>Bunătăți Locale</strong></p>
-      <nav>
-        <ul>
-          <li><a href="index.html">Acasă</a></li>
-          <li><a href="produse.html" aria-current="page">Produse</a></li>
-          <li><a href="contact.html">Comandă și Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produse | Bunătăți Locale</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <p class="logo"><strong>Bunătăți Locale</strong></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="produse.html" aria-current="page">Produse</a></li>
+        <li><a href="contact.html">Comandă și Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main>
-      <h1>Produsele noastre locale</h1>
+  <main>
+    <h1>Produsele noastre locale</h1>
 
-      <section id="lista-produse">
-        <h2>Catalog de produse</h2>
-
-        <article>
-          <img
-            src="img/miere.jpg"
-            alt="Borcan cu miere polifloră montană"
-            width="300"
-          />
+    <section id="lista-produse">
+      <h2>Catalog de produse</h2>
+      <div class="produse">
+        <article class="card produs">
+          <span class="eticheta">Nou</span>
+          <img src="img/miere.jpg" alt="Borcan cu miere polifloră montană" width="400" height="300">
           <h3>Miere polifloră montană</h3>
-          <p>Categorie: Apicole · Producător: Stupina Mureșan</p>
-          <p><strong>35 lei / 500g</strong></p>
+          <p class="producator">Apicole · Stupina Mureșan</p>
+          <p class="pret">35 lei / 500g</p>
+          <a href="contact.html" class="buton">Comandă</a>
         </article>
 
-        <article>
-          <img
-            src="img/branza.jpg"
-            alt="Cașcaval maturat de casă"
-            width="300"
-          />
+        <article class="card produs">
+          <img src="img/branza.jpg" alt="Cașcaval maturat de casă" width="400" height="300">
           <h3>Cașcaval maturat de casă</h3>
-          <p>Categorie: Lactate · Producător: Ferma Rodul Pământului</p>
-          <p><strong>28 lei / 300g</strong></p>
+          <p class="producator">Lactate · Ferma Rodul Pământului</p>
+          <p class="pret">28 lei / 300g</p>
+          <a href="contact.html" class="buton">Comandă</a>
         </article>
 
-        <article>
-          <img
-            src="img/paine.jpg"
-            alt="Pâine proaspătă cu maia și cartofi"
-            width="300"
-          />
+        <article class="card produs">
+          <img src="img/paine.jpg" alt="Pâine proaspătă cu maia și cartofi" width="400" height="300">
           <h3>Pâine cu maia și cartofi</h3>
-          <p>Categorie: Panificație · Producător: Brutăria Tradițională</p>
-          <p><strong>12 lei / 800g</strong></p>
+          <p class="producator">Panificație · Brutăria Tradițională</p>
+          <p class="pret">12 lei / 800g</p>
+          <a href="contact.html" class="buton">Comandă</a>
         </article>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer>
-      <p>&copy; 2026 Bunătăți Locale · Produse proaspete din regiune</p>
-    </footer>
-  </body>
+  <footer>
+    <p>&copy; 2026 Bunătăți Locale · Produse proaspete din regiune</p>
+  </footer>
+</body>
 </html>

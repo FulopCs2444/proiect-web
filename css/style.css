@@ -1,0 +1,233 @@
+/* ===== 1. Variabile CSS pentru culori și fonturi ===== */
+:root {
+  --culoare-principala: #2d5a27;
+  --culoare-accent: #d99b26;
+  --culoare-fundal: #f7f5f0;
+  --culoare-suprafata: #ffffff;
+  --culoare-text: #222222;
+  --culoare-text-secundar: #555555;
+  --culoare-chenar: #e0d8c8;
+  --font-titluri: "Georgia", serif;
+  --font-text: "Arial", sans-serif;
+  --spatiu: 1rem;
+  --raza: 10px;
+  --umbra: 0 4px 12px rgba(45, 90, 39, 0.08);
+}
+
+/* ===== 2. Reset și configurare generală ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-text);
+  line-height: 1.6;
+  color: var(--culoare-text);
+  background-color: var(--culoare-fundal);
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: calc(var(--spatiu) * 2) var(--spatiu);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-titluri);
+  color: var(--culoare-principala);
+  margin-top: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== 3. Antet și meniu (Flexbox + Sticky) ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spatiu);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--culoare-suprafata);
+  border-bottom: 3px solid var(--culoare-accent);
+  padding: var(--spatiu) calc(var(--spatiu) * 1.5);
+}
+.logo {
+  margin: 0;
+  font-family: var(--font-titluri);
+  font-size: 1.3rem;
+  color: var(--culoare-principala);
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+nav a {
+  text-decoration: none;
+  font-weight: bold;
+  color: var(--culoare-principala);
+}
+nav a:hover {
+  color: var(--culoare-accent);
+}
+nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--culoare-accent);
+  padding-bottom: 2px;
+}
+
+/* ===== 4. Grila de produse (CSS Grid) și Carduri (Flexbox) ===== */
+.recomandari,
+.produse {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: calc(var(--spatiu) * 1.5);
+  margin-top: var(--spatiu);
+}
+.recomandari h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.card {
+  background-color: var(--culoare-suprafata);
+  padding: calc(var(--spatiu) * 1.5);
+  border: 1px solid var(--culoare-chenar);
+  border-radius: var(--raza);
+  box-shadow: var(--umbra);
+}
+.produs {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.produs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: var(--spatiu);
+}
+.producator {
+  font-size: 0.9rem;
+  color: var(--culoare-text-secundar);
+  font-style: italic;
+}
+.pret {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--culoare-principala);
+}
+.eticheta {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background-color: var(--culoare-accent);
+  color: var(--culoare-text);
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ===== 5. Butoane și focus pentru tastatură ===== */
+.buton {
+  display: inline-block;
+  background-color: var(--culoare-principala);
+  color: #ffffff;
+  padding: 0.75em 1.5em;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--raza);
+  cursor: pointer;
+}
+.produs .buton {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.buton:hover {
+  background-color: var(--culoare-accent);
+  color: var(--culoare-text);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--culoare-accent);
+  outline-offset: 2px;
+}
+
+/* ===== 6. Formular și tabel (contact.html) ===== */
+label {
+  font-weight: bold;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin-top: 0.3rem;
+  padding: 0.6em;
+  border: 1px solid var(--culoare-chenar);
+  border-radius: 6px;
+  font: inherit;
+  background-color: var(--culoare-suprafata);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  display: inline;
+  width: auto;
+  margin-right: 0.4rem;
+}
+table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+  background-color: var(--culoare-suprafata);
+  margin-top: 1rem;
+}
+caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+th,
+td {
+  padding: 0.75em;
+  border: 1px solid var(--culoare-chenar);
+  text-align: left;
+}
+thead th {
+  background-color: var(--culoare-principala);
+  color: #ffffff;
+}
+iframe {
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--raza);
+}
+
+/* ===== 7. Subsol ===== */
+footer {
+  background-color: var(--culoare-principala);
+  color: #ffffff;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}

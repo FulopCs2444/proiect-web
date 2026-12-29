@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acasă | Bunătăți Locale</title>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <header>
-      <p><strong>Bunătăți Locale</strong></p>
+      <p class="logo"><strong>Bunătăți Locale</strong></p>
       <nav>
         <ul>
           <li><a href="index.html" aria-current="page">Acasă</a></li>
@@ -18,42 +19,47 @@
     </header>
 
     <main>
-      <section id="despre">
+      <section id="despre" class="card">
         <h1>Hrană curată, direct de la producătorii locali</h1>
         <p>
           Aducem produse proaspete și naturale de la fermierii și meșteșugarii
           din regiune direct pe masa ta.
         </p>
-        <p><a href="produse.html">Vezi toate produsele</a></p>
+        <p><a href="produse.html" class="buton">Vezi toate produsele</a></p>
       </section>
 
-      <section id="recomandari">
+      <section id="recomandari" class="recomandari">
         <h2>Recomandările săptămânii</h2>
 
-        <article>
+        <article class="card produs">
+          <span class="eticheta">Popular</span>
           <img
             src="img/miere.jpg"
             alt="Borcan cu miere polifloră aurie"
-            width="300"
+            width="400"
+            height="300"
           />
           <h3>Miere polifloră montană</h3>
-          <p>Producător: Stupina Mureșan</p>
+          <p class="producator">Producător: Stupina Mureșan</p>
           <p>
             Miere pură, nepasteurizată, culeasă din flora spontană de munte.
           </p>
-          <p><strong>35 lei / 500g</strong></p>
+          <p class="pret">35 lei / 500g</p>
+          <a href="contact.html" class="buton">Comandă</a>
         </article>
 
-        <article>
+        <article class="card produs">
           <img
             src="img/branza.jpg"
             alt="Bucată de cașcaval maturat de casă pe fund de lemn"
-            width="300"
+            width="400"
+            height="300"
           />
           <h3>Cașcaval maturat de casă</h3>
-          <p>Producător: Ferma Rodul Pământului</p>
+          <p class="producator">Producător: Ferma Rodul Pământului</p>
           <p>Obținut din lapte proaspăt de vacă, maturat timp de 60 de zile.</p>
-          <p><strong>28 lei / 300g</strong></p>
+          <p class="pret">28 lei / 300g</p>
+          <a href="contact.html" class="buton">Comandă</a>
         </article>
       </section>
     </main>
