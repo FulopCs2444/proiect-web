@@ -20,6 +20,7 @@
 *::after {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -30,6 +31,7 @@ body {
   color: var(--culoare-text);
   background-color: var(--culoare-fundal);
 }
+
 main {
   flex: 1;
   width: 100%;
@@ -37,6 +39,7 @@ main {
   margin: 0 auto;
   padding: calc(var(--spatiu) * 2) var(--spatiu);
 }
+
 h1,
 h2,
 h3 {
@@ -44,49 +47,72 @@ h3 {
   color: var(--culoare-principala);
   margin-top: 0;
 }
+
+h1 {
+  font-size: clamp(1.8rem, 1.3rem + 2.5vw, 2.8rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.75rem);
+}
+
 img {
   max-width: 100%;
   height: auto;
 }
 
-/* ===== 3. Antet și meniu (Flexbox + Sticky) ===== */
+/* ===== 3. Antet și meniu (Mobile First) ===== */
 header {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--spatiu);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  gap: 0.75rem;
   background-color: var(--culoare-suprafata);
   border-bottom: 3px solid var(--culoare-accent);
-  padding: var(--spatiu) calc(var(--spatiu) * 1.5);
+  padding: var(--spatiu);
 }
+
 .logo {
   margin: 0;
   font-family: var(--font-titluri);
   font-size: 1.3rem;
   color: var(--culoare-principala);
 }
+
 nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
 }
+
 nav a {
   text-decoration: none;
   font-weight: bold;
   color: var(--culoare-principala);
 }
+
 nav a:hover {
   color: var(--culoare-accent);
 }
+
 nav a[aria-current="page"] {
   border-bottom: 3px solid var(--culoare-accent);
   padding-bottom: 2px;
+}
+
+@media (min-width: 700px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: var(--spatiu) calc(var(--spatiu) * 1.5);
+  }
 }
 
 /* ===== 4. Grila de produse (CSS Grid) și Carduri (Flexbox) ===== */
@@ -97,10 +123,12 @@ nav a[aria-current="page"] {
   gap: calc(var(--spatiu) * 1.5);
   margin-top: var(--spatiu);
 }
+
 .recomandari h2 {
   grid-column: 1 / -1;
   margin-bottom: 0;
 }
+
 .card {
   background-color: var(--culoare-suprafata);
   padding: calc(var(--spatiu) * 1.5);
@@ -108,11 +136,19 @@ nav a[aria-current="page"] {
   border-radius: var(--raza);
   box-shadow: var(--umbra);
 }
+
 .produs {
   display: flex;
   flex-direction: column;
   position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+
+.produs:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(45, 90, 39, 0.14);
+}
+
 .produs img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -120,16 +156,19 @@ nav a[aria-current="page"] {
   border-radius: 8px;
   margin-bottom: var(--spatiu);
 }
+
 .producator {
   font-size: 0.9rem;
   color: var(--culoare-text-secundar);
   font-style: italic;
 }
+
 .pret {
   font-size: 1.2rem;
   font-weight: bold;
   color: var(--culoare-principala);
 }
+
 .eticheta {
   position: absolute;
   top: 0.75rem;
@@ -154,15 +193,21 @@ nav a[aria-current="page"] {
   border: none;
   border-radius: var(--raza);
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
+
 .produs .buton {
   margin-top: auto;
   align-self: flex-start;
 }
-.buton:hover {
+
+.buton:hover,
+.buton:focus-visible {
   background-color: var(--culoare-accent);
   color: var(--culoare-text);
+  transform: translateY(-2px);
 }
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -172,16 +217,16 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== 6. Formular și tabel (contact.html) ===== */
+/* ===== 6. Formular responsive și tabel (contact.html) ===== */
 label {
   font-weight: bold;
 }
+
 input,
 select,
 textarea {
   display: block;
   width: 100%;
-  max-width: 450px;
   margin-top: 0.3rem;
   padding: 0.6em;
   border: 1px solid var(--culoare-chenar);
@@ -189,12 +234,37 @@ textarea {
   font: inherit;
   background-color: var(--culoare-suprafata);
 }
+
 input[type="checkbox"],
 input[type="radio"] {
   display: inline;
   width: auto;
   margin-right: 0.4rem;
 }
+
+.formular {
+  display: grid;
+  gap: 0 1.5rem;
+}
+
+.formular .lat {
+  grid-column: 1 / -1;
+}
+
+.formular button {
+  justify-self: start;
+}
+
+@media (min-width: 700px) {
+  .formular {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tabel-scroll {
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
   max-width: 600px;
@@ -202,28 +272,61 @@ table {
   background-color: var(--culoare-suprafata);
   margin-top: 1rem;
 }
+
 caption {
   text-align: left;
   font-weight: bold;
   margin-bottom: 0.5rem;
 }
+
 th,
 td {
   padding: 0.75em;
   border: 1px solid var(--culoare-chenar);
   text-align: left;
 }
+
 thead th {
   background-color: var(--culoare-principala);
   color: #ffffff;
 }
+
 iframe {
-  max-width: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   border: 0;
   border-radius: var(--raza);
 }
 
-/* ===== 7. Subsol ===== */
+/* ===== 7. Animație discretă și accesibilitate ===== */
+@keyframes apare {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#despre {
+  animation: apare 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== 8. Subsol ===== */
 footer {
   background-color: var(--culoare-principala);
   color: #ffffff;
