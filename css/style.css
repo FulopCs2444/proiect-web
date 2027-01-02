@@ -1,9 +1,9 @@
 /* ===== 1. Variabile CSS pentru culori și fonturi ===== */
 :root {
-  --culoare-principala: #2d5a27;
-  --culoare-accent: #d99b26;
-  --culoare-fundal: #f7f5f0;
-  --culoare-suprafata: #ffffff;
+  --culoare-principala: #2d5a27; /* Verde închis natural */
+  --culoare-accent: #d99b26; /* Auriu miere */
+  --culoare-fundal: #f7f5f0; /* Crem deschis */
+  --culoare-suprafata: #ffffff; /* Alb pentru carduri */
   --culoare-text: #222222;
   --culoare-text-secundar: #555555;
   --culoare-chenar: #e0d8c8;
@@ -62,9 +62,11 @@ img {
 }
 
 /* ===== 3. Antet și meniu (Mobile First) ===== */
-header {
+.antet {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
   background-color: var(--culoare-suprafata);
@@ -79,39 +81,77 @@ header {
   color: var(--culoare-principala);
 }
 
-nav ul {
+.meniu-buton {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.45em 0.9em;
+  background: none;
+  color: var(--culoare-principala);
+  border: 2px solid var(--culoare-principala);
+  border-radius: var(--raza);
+  cursor: pointer;
+}
+
+.antet nav {
+  display: none;
+  width: 100%;
+}
+
+.antet nav.deschis {
+  display: block;
+}
+
+.antet .meniu {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem 1.5rem;
+  flex-direction: column;
+  gap: 0;
 }
 
-nav a {
+.antet .meniu a {
+  display: block;
+  padding: 0.6rem 0;
   text-decoration: none;
   font-weight: bold;
   color: var(--culoare-principala);
 }
 
-nav a:hover {
+.antet .meniu a:hover,
+.antet .meniu a:focus-visible {
   color: var(--culoare-accent);
 }
 
-nav a[aria-current="page"] {
+.antet .meniu a[aria-current="page"] {
   border-bottom: 3px solid var(--culoare-accent);
   padding-bottom: 2px;
 }
 
 @media (min-width: 700px) {
-  header {
-    flex-direction: row;
-    justify-content: space-between;
+  .antet {
     position: sticky;
     top: 0;
     z-index: 10;
     padding: var(--spatiu) calc(var(--spatiu) * 1.5);
+  }
+
+  .meniu-buton {
+    display: none;
+  }
+
+  .antet nav {
+    display: block;
+    width: auto;
+  }
+
+  .antet .meniu {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .antet .meniu a {
+    padding: 0;
   }
 }
 
@@ -141,7 +181,9 @@ nav a[aria-current="page"] {
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .produs:hover {
@@ -179,6 +221,7 @@ nav a[aria-current="page"] {
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: bold;
+  animation: puls 2s ease-in-out infinite;
 }
 
 /* ===== 5. Butoane și focus pentru tastatură ===== */
@@ -193,7 +236,10 @@ nav a[aria-current="page"] {
   border: none;
   border-radius: var(--raza);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
 
 .produs .buton {
@@ -217,7 +263,53 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== 6. Formular responsive și tabel (contact.html) ===== */
+/* ===== 6. Filtre, căutare și stare produs ===== */
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--spatiu);
+}
+
+.filtru {
+  font: inherit;
+  padding: 0.4em 1.1em;
+  border: 2px solid var(--culoare-principala);
+  border-radius: 999px;
+  background-color: var(--culoare-suprafata);
+  color: var(--culoare-principala);
+  cursor: pointer;
+}
+
+.filtru.activ {
+  background-color: var(--culoare-principala);
+  color: #ffffff;
+}
+
+.cautare input {
+  max-width: 320px;
+}
+
+#numar-rezultate {
+  color: var(--culoare-text-secundar);
+  font-size: 0.9rem;
+}
+
+.indisponibil {
+  opacity: 0.6;
+}
+
+.indisponibil-text {
+  margin-top: auto;
+  font-weight: bold;
+  color: var(--culoare-text-secundar);
+}
+
+.mesaj-gol {
+  grid-column: 1 / -1;
+}
+
+/* ===== 7. Formular responsive și tabel (contact.html) ===== */
 label {
   font-weight: bold;
 }
@@ -299,16 +391,25 @@ iframe {
   border-radius: var(--raza);
 }
 
-/* ===== 7. Animație discretă și accesibilitate ===== */
+/* ===== 8. Animații discrete și accesibilitate ===== */
 @keyframes apare {
   from {
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes puls {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
   }
 }
 
@@ -326,7 +427,7 @@ iframe {
   }
 }
 
-/* ===== 8. Subsol ===== */
+/* ===== 9. Subsol ===== */
 footer {
   background-color: var(--culoare-principala);
   color: #ffffff;

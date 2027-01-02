@@ -1,125 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comandă și Contact | Bunătăți Locale</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header>
-    <p class="logo"><strong>Bunătăți Locale</strong></p>
-    <nav>
-      <ul>
-        <li><a href="index.html">Acasă</a></li>
-        <li><a href="produse.html">Produse</a></li>
-        <li><a href="contact.html" aria-current="page">Comandă și Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comandă și Contact | Bunătăți Locale</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/date.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="antet">
+      <p class="logo"><strong>Bunătăți Locale</strong></p>
+      <button
+        type="button"
+        class="meniu-buton"
+        aria-expanded="false"
+        aria-controls="navigare"
+      >
+        ☰ Meniu
+      </button>
+      <nav id="navigare">
+        <ul class="meniu">
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="produse.html">Produse</a></li>
+          <li>
+            <a href="contact.html" aria-current="page">Comandă și Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-  <main>
-    <h1>Comandă și Contact</h1>
+    <main>
+      <h1>Comandă și Contact</h1>
 
-    <!-- Formular de comandă responsive cu validare HTML -->
-    <section id="formular-comanda" class="card">
-      <h2>Plasare comandă rapidă</h2>
-      <form action="contact.html" method="get" id="form-comanda" class="formular">
-        <p>
-          <label for="nume">Nume complet *</label>
-          <input type="text" id="nume" name="nume" required minlength="3">
-        </p>
+      <!-- Formular de comandă responsive -->
+      <section id="formular-comanda" class="card">
+        <h2>Plasare comandă rapidă</h2>
+        <form
+          action="contact.html"
+          method="get"
+          id="form-comanda"
+          class="formular"
+        >
+          <p>
+            <label for="nume">Nume complet *</label>
+            <input type="text" id="nume" name="nume" required minlength="3" />
+          </p>
 
-        <p>
-          <label for="email">E-mail *</label>
-          <input type="email" id="email" name="email" required>
-        </p>
+          <p>
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required />
+          </p>
 
-        <p>
-          <label for="telefon">Telefon *</label>
-          <input type="tel" id="telefon" name="telefon" pattern="07[1, 2, 5, 12-17]{8}" placeholder="07xxxxxxxx" required>
-        </p>
+          <p>
+            <label for="telefon">Telefon *</label>
+            <input
+              type="tel"
+              id="telefon"
+              name="telefon"
+              pattern="07[0-9]{8}"
+              placeholder="07xxxxxxxx"
+              required
+            />
+          </p>
 
-        <p>
-          <label for="produs">Produs principal *</label>
-          <select id="produs" name="produs" required>
-            <option value="">-- Alegeți un produs --</option>
-            <option value="miere">Miere polifloră montană (35 lei)</option>
-            <option value="cascaval">Cașcaval maturat de casă (28 lei)</option>
-            <option value="paine">Pâine cu maia și cartofi (12 lei)</option>
-          </select>
-        </p>
+          <p>
+            <label for="produs">Produs principal *</label>
+            <select id="produs" name="produs" required>
+              <option value="">-- Alegeți un produs --</option>
+            </select>
+          </p>
 
-        <p>
-          <label for="cantitate">Cantitate *</label>
-          <input type="number" id="cantitate" name="cantitate" min="1" max="10" value="1" required>
-        </p>
+          <p>
+            <label for="cantitate">Cantitate *</label>
+            <input
+              type="number"
+              id="cantitate"
+              name="cantitate"
+              min="1"
+              max="10"
+              value="1"
+              required
+            />
+          </p>
 
-        <p>
-          <label for="data-livrare">Data preferată pentru livrare *</label>
-          <input type="date" id="data-livrare" name="data_livrare" required>
-        </p>
+          <p>
+            <label for="data-livrare">Data preferată pentru livrare *</label>
+            <input type="date" id="data-livrare" name="data_livrare" required />
+          </p>
 
-        <p class="lat">
-          <label for="observatii">Adresă și observații</label>
-          <textarea id="observatii" name="observatii" rows="4"></textarea>
-        </p>
+          <p class="lat">
+            <label for="observatii">Adresă și observații</label>
+            <textarea id="observatii" name="observatii" rows="4"></textarea>
+          </p>
 
-        <p class="lat">
-          <label>
-            <input type="checkbox" name="acord" required>
-            Sunt de acord cu prelucrarea datelor personale *
-          </label>
-        </p>
+          <p class="lat">
+            <label>
+              <input type="checkbox" name="acord" required />
+              Sunt de acord cu prelucrarea datelor personale *
+            </label>
+          </p>
 
-        <button type="submit" class="buton lat">Trimite comanda</button>
-      </form>
-    </section>
+          <button type="submit" class="buton lat">Trimite comanda</button>
+        </form>
+      </section>
 
-    <!-- Tabel cu tarifele de livrare -->
-    <section id="livrare" class="card">
-      <h2>Tarife de livrare</h2>
-      <div class="tabel-scroll">
-        <table>
-          <caption>Costuri de livrare în funcție de zonă</caption>
-          <thead>
-            <tr>
-              <th scope="col">Zonă</th>
-              <th scope="col">Comandă minimă</th>
-              <th scope="col">Cost livrare</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">În oraș</th>
-              <td>50 lei</td>
-              <td>10 lei</td>
-            </tr>
-            <tr>
-              <th scope="row">Județean</th>
-              <td>100 lei</td>
-              <td>20 lei</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+      <!-- Tabel cu tarifele de livrare -->
+      <section id="livrare" class="card">
+        <h2>Tarife de livrare</h2>
+        <div class="tabel-scroll">
+          <table>
+            <caption>
+              Costuri de livrare în funcție de zonă
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Zonă</th>
+                <th scope="col">Comandă minimă</th>
+                <th scope="col">Cost livrare</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">În oraș</th>
+                <td>50 lei</td>
+                <td>10 lei</td>
+              </tr>
+              <tr>
+                <th scope="row">Județean</th>
+                <td>100 lei</td>
+                <td>20 lei</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <!-- Adresă și hartă -->
-    <section id="locatie" class="card">
-      <h2>Punct de preluare</h2>
-      <address>
-        Str. Calea Aradului nr. 15, Oradea<br>
-        Telefon: <a href="tel:+40700000000">0700 000 000</a><br>
-        E-mail: <a href="mailto:comenzi@bunatatilocale.ro">comenzi@bunatatilocale.ro</a>
-      </address>
+      <!-- Adresă și hartă -->
+      <section id="locatie" class="card">
+        <h2>Punct de preluare</h2>
+        <address>
+          Str. Calea Aradului nr. 15, Oradea<br />
+          Telefon: <a href="tel:+40700000000">0700 000 000</a><br />
+          E-mail:
+          <a href="mailto:comenzi@bunatatilocale.ro"
+            >comenzi@bunatatilocale.ro</a
+          >
+        </address>
 
-      <iframe src="https://www.google.com/maps?q=Oradea&amp;output=embed" width="600" height="300" loading="lazy" title="Locația magazinului"></iframe>
-    </section>
-  </main>
+        <iframe
+          src="https://www.google.com/maps?q=Oradea&amp;output=embed"
+          width="600"
+          height="300"
+          loading="lazy"
+          title="Locația magazinului"
+        ></iframe>
+      </section>
+    </main>
 
-  <footer>
-    <p>&copy; 2026 Bunătăți Locale · Produse proaspete din regiune</p>
-  </footer>
-</body>
+    <footer>
+      <p>
+        &copy; <span id="an">2027</span> Bunătăți Locale · Produse proaspete din
+        regiune
+      </p>
+    </footer>
+  </body>
 </html>

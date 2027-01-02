@@ -5,12 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Acasă | Bunătăți Locale</title>
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/date.js" defer></script>
+    <script src="js/main.js" defer></script>
   </head>
   <body>
-    <header>
+    <header class="antet">
       <p class="logo"><strong>Bunătăți Locale</strong></p>
-      <nav>
-        <ul>
+      <button
+        type="button"
+        class="meniu-buton"
+        aria-expanded="false"
+        aria-controls="navigare"
+      >
+        ☰ Meniu
+      </button>
+      <nav id="navigare">
+        <ul class="meniu">
           <li><a href="index.html" aria-current="page">Acasă</a></li>
           <li><a href="produse.html">Produse</a></li>
           <li><a href="contact.html">Comandă și Contact</a></li>
@@ -65,7 +75,10 @@
     </main>
 
     <footer>
-      <p>&copy; 2026 Bunătăți Locale · Produse proaspete din regiune</p>
+      <p>
+        &copy; <span id="an">2027</span> Bunătăți Locale · Produse proaspete din
+        regiune
+      </p>
     </footer>
   </body>
 </html>
