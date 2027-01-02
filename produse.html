@@ -33,7 +33,6 @@
 
       <section id="catalog">
         <h2>Catalog de produse</h2>
-
         <div class="filtre" role="group" aria-label="Filtrează după categorie">
           <button type="button" class="filtru activ" data-categorie="toate">
             Toate
@@ -47,6 +46,9 @@
           <button type="button" class="filtru" data-categorie="panificatie">
             Panificație
           </button>
+          <button type="button" class="filtru" data-categorie="favorite">
+            ♥ Favorite (<span id="nr-favorite">0</span>)
+          </button>
         </div>
 
         <p class="cautare">
@@ -56,7 +58,6 @@
 
         <p id="numar-rezultate" aria-live="polite"></p>
 
-        <!-- Cardurile sunt generate de js/main.js din js/date.js -->
         <div class="produse" id="lista-produse"></div>
       </section>
     </main>

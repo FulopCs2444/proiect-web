@@ -435,3 +435,90 @@ footer {
   padding: 1.5rem;
   margin-top: 2rem;
 }
+/* ===== 10. Erori de validare ===== */
+.eroare {
+  display: block;
+  min-height: 1.2em;
+  color: #c0392b;
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: #c0392b;
+  background-color: #fff6f5;
+}
+
+#rezumat-erori {
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ===== 11. Butonul „favorit” de pe carduri ===== */
+.favorit {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  border: none;
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.9);
+  color: var(--culoare-principala);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.favorit:hover {
+  transform: scale(1.12);
+}
+
+.favorit.activ {
+  color: #c0392b;
+}
+
+/* ===== 12. Lista comenzilor salvate ===== */
+.lista-rezervari {
+  list-style: none;
+  padding: 0;
+  max-width: 560px;
+}
+
+.rezervare {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spatiu);
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem;
+  background-color: var(--culoare-suprafata);
+  border-left: 4px solid var(--culoare-accent);
+  border-radius: var(--raza);
+  box-shadow: var(--umbra);
+}
+
+.rezervare span {
+  display: block;
+  color: var(--culoare-text-secundar);
+  font-size: 0.9rem;
+}
+
+.sterge {
+  font: inherit;
+  padding: 0.4em 0.9em;
+  background: none;
+  color: #c0392b;
+  border: 2px solid #c0392b;
+  border-radius: var(--raza);
+  cursor: pointer;
+}
+
+.sterge:hover {
+  background-color: #c0392b;
+  color: #ffffff;
+}
